@@ -36,16 +36,16 @@ const how = [
   ["背景無縫交棒（Auto-Chaining & State Carry-Forward）","數據膠囊接力：每步結束自動將精確財務數字、SWOT 編號與評分封裝傳遞給下一步；在路徑 B 中，Step 07 IR 方格與 Step 07B-1 進入模式更會在同一回合自動連貫執行，減少操作斷點。"]
 ];
 const sop = [
-  ["01","輸入三要素啟動管線（Step 01）","開啟新對話，輸入「目標公司＋目標國家＋目標商品」，系統自動拆解利潤池並界定產業邊界。","請幫我分析【目標公司：任天堂 Nintendo】在【目標國家：美國】針對【目標商品：Switch 2 遊戲機】的國際市場策略，請從第一步產業邊界開始。"],
-  ["02","配合 3 個確認閘門白話回覆（Step 01 → Step 06）","閘門 A 確認利潤池與前 3 年完整年份（如 2023–2025）➔ 閘門 B 確認市占、Benchmark 與價值鏈 ➔ 閘門 C 在 SWOT 結尾選擇「路徑 A 已進入」或「路徑 B 尚未進入」。",null],
-  ["03","檢視策略定調、進入模式與 KPI（Step 07 → Step 09）","依序檢視 IR 四象限策略（路徑 B 同步產出 ADDING 與六大進入模式評比）、TOWS 短中長期路線圖與 BSC 四大構面 KPI 衡量表，確認無誤回覆「確認，請繼續下一步」。",null],
-  ["04","一鍵匯出董事會 Word 計畫書（Step 10）","完成 BSC 後輸入收尾指令，系統自動對齊全管線數據，生成 MBB 顧問風格《兩頁式 A4 執行計畫書（.docx）》供直接下載。","以上確認無誤，請執行 Step 10，幫我產出兩頁式 A4 執行計畫書 Word 檔案。"]
+  ["01","輸入三要素啟動管線（Step 01）","開啟新對話，輸入「目標公司＋目標國家＋目標商品」，系統自動拆解利潤池並界定產業邊界。"],
+  ["02","配合 3 個確認閘門白話回覆（Step 01 → Step 06）","閘門 A 確認利潤池與前 3 年完整年份（如 2023–2025）➔ 閘門 B 確認市占、Benchmark 與價值鏈 ➔ 閘門 C 在 SWOT 結尾選擇「路徑 A 已進入」或「路徑 B 尚未進入」。"],
+  ["03","檢視策略定調、進入模式與 KPI（Step 07 → Step 09）","依序檢視 IR 四象限策略（路徑 B 同步產出 ADDING 與六大進入模式評比）、TOWS 短中長期路線圖與 BSC 四大構面 KPI 衡量表，確認無誤回覆「確認，請繼續下一步」。"],
+  ["04","一鍵匯出董事會 Word 計畫書（Step 10）","完成 BSC 後輸入收尾指令，系統自動對齊全管線數據，生成 MBB 顧問風格《兩頁式 A4 執行計畫書（.docx）》供直接下載。"]
 ];
 const qa = [
   ["Q1：不小心在同一個視窗輸入錯國家，或想同時分析第二個國家怎麼辦？","切勿在原視窗硬改！系統設有「單一標的鎖定防污染機制」，請直接點擊左上角「開啟新對話」，重新輸入新國家與商品從 Step 01 開始。","請幫我分析【目標公司：任天堂 Nintendo】在【目標國家：美國】針對【目標商品：Switch 2 遊戲機】的國際市場策略，請從第一步產業邊界開始。"],
   ["Q2：覺得 Step 04 系統自動抓的直接競爭對手（Benchmark）不夠貼切怎麼辦？","直接在確認閘門回覆指定對手名稱即可重算。","我想把比較基準改為【指定對手名稱】，請幫我重新評估並進入下一步。"],
   ["Q3：手邊有公司內部的精確市占率或研發成本數據，該什麼時候給 AI？","在 Step 01 或 Step 02 確認閘門時直接貼上內部數據，系統會將您的內部數據列為第一優先基準重算（不再僅依賴公開財報推估）。","請優先採用以下公司內部數據，重新計算並標明與公開估算的差異：【貼上年份、單位與數據】。"],
-  ["Q4：走路徑 B 跑到 ADDING 價值計分卡時，觸發「No-Go」警告閘門怎麼辦？","代表依現有公開數據進入該市場恐減損經濟價值。您可選擇放棄改測其他國家，或補充未公開優勢強制放行：","我掌握額外在地通路優勢（說明原因），已確認風險，請放行並繼續進入 Step 07。"]
+  ["Q4：走路徑 B 跑到 ADDING 價值計分卡時，觸發「No-Go」警告閘門怎麼辦？","代表依現有公開數據進入該市場恐減損經濟價值。您可選擇放棄改測其他國家，或補充未公開優勢強制放行。","我掌握額外在地通路優勢（說明原因），已確認風險，請放行並繼續進入 Step 07。"]
 ];
 const values = [
   ["價值 01｜多利潤池精準拆解（Profit Pool Disaggregation）","把硬體賣斷、軟體訂閱、耗材服務混在一起算市占，導致對手抓錯、定價失準。","先拆解商品背後的獨立賺錢引擎（池 A 硬體、池 B 軟體與訂閱），各池獨立計算規模、HHI 與五力壓力，精準鎖定各賽道真實對手。"],
@@ -203,10 +203,9 @@ function connect(){
 }
 new ResizeObserver(connect).observe($('#map'));
 connect();
-const copyButton=(value,label='指令')=>value?`<button class="copy" data-copy="${value}">一鍵複製${label}</button>`:'';
 $('#how').innerHTML=join(how,([title,body],i)=>`<article>${icon(['route','gate','link'][i])}<h4>${title}</h4>${body}</article>`);
-$('#sop').innerHTML=join(sop,([num,title,body,cmd])=>`<article><b class="pix">STAGE ${num}</b><h4>${title}</h4><p>${body}</p>${copyButton(cmd)}</article>`);
-$('#faq').innerHTML=join(qa,([q,a,cmd])=>`<details><summary>${q}</summary><p>NPC 解答：${a}</p>${copyButton(cmd,'救援指令')}</details>`);
+$('#sop').innerHTML=join(sop,([num,title,body])=>`<article><b class="pix">STAGE ${num}</b><h4>${title}</h4><p>${body}</p></article>`);
+$('#faq').innerHTML=join(qa,([q,a,cmd])=>`<details><summary>${q}</summary><p>NPC 解答：${a}</p><p class="rescue">救援指令：${cmd}</p></details>`);
 $('#values').innerHTML=join(values,([title,pain,solution])=>`<article><h4>${title}</h4><div><p><b>傳統痛點</b>${pain}</p><p><b>IBSM 解法</b>${solution}</p></div></article>`);
 $('#limits').innerHTML=join(limits,([title,body],i)=>`<article>${icon(['lock','date','scales','light','compass'][i])}<h4>${title}</h4>${body}</article>`);
 function controls(id,labels,render){
@@ -227,26 +226,13 @@ modal.onclick=e=>{
   const r=modal.getBoundingClientRect();
   if(e.target===modal && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom))modal.close();
 };
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   if(btn.matches('#deck .card[data-step]')){
     const [id,name,type,goal,task,control]=skills.find(s=>s[0]===btn.dataset.step);
     $('#info').innerHTML=`<b>Step ${id} ｜ ${type}</b><h3 id="quest">${name}</h3><p>${goal}</p><h4>核心分析任務與輸出產物</h4><p>${task}</p><h4>控制機制</h4><p>${control}</p>`;
     modal.showModal();
-  }
-  if(btn.dataset.copy){
-    const cmd=btn.dataset.copy;
-    try{await navigator.clipboard.writeText(cmd)}
-    catch{
-      const field=document.createElement('textarea');
-      field.value=cmd;btn.after(field);field.select();
-      if(!document.execCommand('copy')){btn.textContent='請手動複製下方指令';return}
-      field.remove();btn.focus();
-    }
-    btn.textContent='✅ 已複製';
-    clearTimeout(btn.timer);
-    btn.timer=setTimeout(()=>btn.textContent=btn.closest('details')?'一鍵複製救援指令':'一鍵複製指令',2000);
   }
   if(btn.dataset.route){
     $('#result').innerHTML=bubble(responses[Number(btn.dataset.route)]);
@@ -267,7 +253,7 @@ const plot=svg(320,160,`
 <text x="9" y="16">Y</text><text x="308" y="155">X</text></g>`,'role="img" aria-label="策略群組定位示意圖"');
 const bsc=svg(320,188,join(['學習與成長（次世代開發工具鏈）','內部流程（eShop 轉換率與供應鏈備貨）','顧客構面（NSO 會員續訂率）','財務構面（池 B 軟體毛利佔比提升）'],(t,i)=>`<g transform="translate(0 ${50*i})">${rect(4,0,312,36,['#cce2fd','#a8d5fa','#9feed9','#ffdb80'][i])}<text x="160" y="23" text-anchor="middle" font-size="14">${t}</text>${i<3?'<path d="M158 36h4v6h5l-7 7-7-7h5z" fill="#123756"/>':''}</g>`),'role="img" aria-label="BSC 四大構面因果策略地圖"');
 const acts=[
-  bubble(sop[0][3],true)+bubble(`系統已鎖定單一分析標的：任天堂 Nintendo × 美國 × Switch 2。
+  bubble("請幫我分析【目標公司：任天堂 Nintendo】在【目標國家：美國】針對【目標商品：Switch 2 遊戲機】的國際市場策略，請從第一步產業邊界開始。",true)+bubble(`系統已鎖定單一分析標的：任天堂 Nintendo × 美國 × Switch 2。
     <table><tr><th>池 A｜專用遊戲主機硬體（Hardware）</th><td>核心營收為 Switch 2 主機銷售，主要對手 Sony PlayStation 5、Microsoft Xbox Series X|S（排除純 PC 與手機裝置）。</td></tr><tr><th>池 B｜遊戲軟體與 NSO 訂閱服務（Software & Services）</th><td>高毛利核心利潤池，涵蓋本家獨佔大作、第三方權利金抽成與 Nintendo Switch Online 會員年費。</td></tr></table>
     <aside>【Step 01 強制確認閘門】：「請確認上述『池 A 硬體 / 池 B 軟體與訂閱』利潤池邊界是否無誤？並請指定 Step 02 HHI 計算欲採用的完整結算年份（建議採前 3 年完整財報 2023–2025 年，系統禁止使用未結算當年度數據）。」</aside>`)+bubble('確認利潤池邊界無誤，時間範圍請抓 2023–2025 年完整結算數據。',true),
   bubble(`承接 Step 02 HHI（美國家用主機呈現高寡占格局）與 Step 03 外部環境（關稅波動威脅、掌機混合場景需求成長機會），已完成分池策略群組定位。
