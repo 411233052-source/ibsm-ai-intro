@@ -145,6 +145,8 @@ th{background:#23456f;color:white}
 .warn{max-width:760px;margin:44px auto 0;border:6px double var(--gold);background:#a40c20;color:white;padding:24px;box-shadow:var(--edge)}
 .warn strong{font-size:21px;color:#ffea92}
 .warn p{text-align:left;font-weight:600;margin-bottom:0}
+.warn .model-tip{margin-top:20px;padding:14px;border:2px solid var(--gold);background:#521328;color:#fff1b8}
+#stage3>h2,#stage3>h3{text-wrap:balance}
 footer{padding:32px;background:#080f20;flex-wrap:wrap;text-align:center}
 dialog{width:min(540px,90%);border:4px double var(--gold)}
 dialog::backdrop{background:#030818cf}
