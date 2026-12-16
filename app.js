@@ -308,8 +308,8 @@ function demoAct(scene){
       bubble('<h5>Step 07 IR 方格｜跨國策略 Transnational</h5><p>已鎖定路徑 A。全球整合硬體、OS 與第一方 IP 研發；美國端強化歐美 3A 移植、在地數位行銷與 NSO 分層服務，接續 TOWS、BSC 與兩頁式計畫書。</p>');
     case 3:return bubble(`Step 07 IR 跨國策略經 Step 08 TOWS 行動轉譯為 Step 09 BSC 因果鏈，接續 Step 10 美國市場計畫書。
       <div class="demo-columns demo-delivery"><div class="demo-strategy-map" role="img" aria-label="美國 Switch 2 四構面因果策略地圖">${join(m.map,([title,body],i)=>`${i?'<span class="demo-cause" aria-hidden="true">⇑</span>':''}<div><strong>${title}</strong><p>${body}</p></div>`)}</div>
-      <div class="demo-card demo-clear"><span class="pix">QUEST CLEAR</span><h5>美國成熟市場深化</h5><p>兩頁式 A4 執行計畫書與完整策略分析報告，串連診斷、行動、KPI 與風控條件。</p>
-      <span class="demo-download">下載兩頁式 A4 執行計畫書 (.docx)</span><span class="demo-download">匯出完整策略分析報告 (.docx)</span><small>交付樣式模擬預覽，非實際下載按鈕。</small></div></div>`);
+      <div class="demo-card demo-clear"><span class="pix">QUEST CLEAR</span><h5>美國成熟市場深化</h5><p>兩頁式 A4 高階執行計畫書，將全案診斷、行動排程、KPI 及風控條件濃縮為可追溯的決策依據（Step 01–09 亦支援單步獨立匯出 Word）。</p>
+      <span class="demo-download">下載兩頁式 A4 執行計畫書 (.docx)</span><small>交付樣式模擬預覽，非實際下載按鈕。</small></div></div>`);
   }
 }
 controls('#tabs',demoScenes.map(([title,range])=>`<span>${title}</span><small>${range}</small>`),i=>{
