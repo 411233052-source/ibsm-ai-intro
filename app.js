@@ -353,6 +353,7 @@ function showPlanPage(index){
   copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   planReader.replaceChildren(copy);
   planReader.scrollTop=0;
+  planReader.scrollLeft=0;
   planLightbox.querySelectorAll('[data-plan-page]').forEach(btn=>{
     btn.setAttribute('aria-pressed',Number(btn.dataset.planPage)===index);
   });

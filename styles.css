@@ -309,3 +309,39 @@ html{scroll-behavior:auto}
   #chat .user{width:92%;max-width:92%}
   #chat h5{font-size:16px}
 }
+
+/* Mobile-only layout: leave all desktop rules and content unchanged. */
+@media(max-width:767px){
+  html{scroll-padding-top:125px}
+  .hud{min-width:0;padding:10px 3%;gap:8px}
+  .hud nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:8px;min-width:0;max-width:100%;overflow-x:auto;white-space:nowrap;padding:3px 2px 7px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .hud nav a{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid #435878;background:#172640;font-size:12px;white-space:nowrap}
+  .hud nav b{display:inline;font-size:10px}
+  .demo-heading{flex-direction:column;align-items:flex-start;gap:6px}
+  .demo-heading>strong,.demo-pipeline-note{white-space:normal;text-align:left}
+  .console{min-width:0;padding:12px}
+  .console #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .console #tabs button{min-height:44px;padding:8px 10px}
+  .demo-columns.demo-group,.demo-columns.demo-delivery,.demo-swot{grid-template-columns:minmax(0,1fr)}
+  #chat figure{width:100%;max-width:100%;min-width:0}
+  #chat figure svg{width:100%;height:auto}
+  #chat .bubble{width:92%;max-width:92%;padding:12px;margin-left:0;margin-right:auto}
+  #chat .bubble.user{margin-left:auto;margin-right:0}
+  #chat h5{font-size:15px}
+  .demo-card,.demo-strategy-map{min-width:0}
+  .demo-download{padding:10px 8px;min-height:44px}
+  .grid,#sop,#limits,#values article div,.papers{grid-template-columns:minmax(0,1fr)}
+  #limits article:last-child{grid-column:auto}
+  .papers{min-width:0}
+  .cta,footer a{max-width:100%;min-height:44px;white-space:normal;text-align:center;font-size:14px}
+  .hero .cta .pix{font-size:12px}
+  #stage5 .cta{padding:12px 10px}
+  footer{padding:24px 16px}
+  .warn{padding:18px}
+  #plan-lightbox{width:95vw;height:88vh;max-height:88vh}
+  .plan-lightbox-controls{align-items:flex-start;gap:8px;padding:10px}
+  .plan-lightbox-controls>div{flex:1;min-width:0;gap:8px}
+  .plan-lightbox-controls button{min-height:44px;font-size:12px}
+  .plan-lightbox-reader{overflow:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+  #plan-lightbox .plan{width:100%;min-width:640px}
+}
