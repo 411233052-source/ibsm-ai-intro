@@ -132,7 +132,7 @@ html{scroll-padding-top:110px}
 }
 @media(max-width:774px){
 section{padding:46px 16px}
-#map{display:flex;flex-direction:column;gap:56px;padding-left:56px}
+#map{display:flex;flex-direction:column;gap:56px;padding-left:66px}
 #common{width:100%}
 #map .card{padding:12px}
 #map .card strong{font-size:17px}

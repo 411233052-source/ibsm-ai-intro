@@ -184,9 +184,15 @@ function connect(){
   }
   chain(main,colors[0]);
   [main[2],main[4]].forEach((r,i)=>{
-    const x=narrow?12+i*26:r.l*(.2+.55*i),y=gate.y+(i?-18:18),mid=(r.y+y)/2;
+    const x=narrow?15+i*31:r.l*(.2+.55*i),y=gate.y+(i?-18:18),mid=(r.y+y)/2;
     line(`M${r.l} ${r.y}H${x}V${y}H${gate.l-5}`,colors[3+i],true);
-    lines+=`<g transform="translate(${x} ${mid}) rotate(-90)"><rect x="-65" y="-10" width="130" height="20" fill="#101d36"/><text fill="${colors[3+i]}" text-anchor="middle" y="4" font-size="12" font-weight="bold">${i?'S / W 內部因子匯入':'O / T 外部因子匯入'}</text></g>`;
+    const rows=i?['S/W',...'內部因子匯入']:['O/T',...'外部因子匯入'];
+    const pitch=16, height=rows.length*pitch+6;
+    const label=join(rows,(row,j)=>`<tspan x="0" y="${(j-(rows.length-1)/2)*pitch}" dominant-baseline="central">${row}</tspan>`);
+    lines+=`<g transform="translate(${x} ${mid})">
+      <rect x="-14" y="${-height/2}" width="28" height="${height}" fill="#101d36"/>
+      <text fill="${colors[3+i]}" text-anchor="middle" font-size="12" font-weight="bold">${label}</text>
+    </g>`;
   });
   ['#a','#b'].forEach((id,i)=>{
     const list=boxes(id),r=list[0],c=colors[i+1];
