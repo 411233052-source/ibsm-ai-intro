@@ -280,3 +280,67 @@ function progress(){
 addEventListener('scroll',progress,{passive:true});
 new ResizeObserver(progress).observe(document.body);
 progress();
+
+// A4 preview: scale the entire typeset page, keeping table and chart geometry intact.
+const paperObserver=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    const sheet=target.closest('.sheet');
+    const page=sheet.querySelector('.plan');
+    const {width,height}=sheet.getBoundingClientRect();
+    const scale=Math.min(width/page.offsetWidth,height/page.offsetHeight);
+    page.style.transform=`translateX(${(width-page.offsetWidth*scale)/2}px) scale(${scale})`;
+  }
+});
+document.querySelectorAll('.sheet,.plan').forEach(el=>paperObserver.observe(el));
+
+function marketChart(){
+  const title='池A 美國主機硬體策略群組定位 (2023–2025)';
+  const group=(x,y,rx,ry,color,label)=>`
+    <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" stroke="${color}" stroke-width="1.6" stroke-dasharray="6 3" fill="${color}" fill-opacity=".055"/>
+    <text x="${x}" y="${y-ry-5}" fill="${color}">${label}</text>`;
+  const bubbleAt=(x,y,rx,ry,color,name,share)=>`
+    <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"/>
+    <text fill="white" x="${x}" y="${y-2}">${name}<tspan x="${x}" dy="15">${share}</tspan></text>`;
+  return svg(672,240,`
+    <text x="336" y="16" font-size="15" font-weight="800">${title}</text>
+    <path d="M346 24V217M28 128H668" stroke="#bfccdb"/>
+    <path d="M28 24V217H668" fill="none" stroke="#163454" stroke-width="2"/>
+    <text transform="translate(15 122) rotate(-90)">垂直整合程度 (低 → 高)</text>
+    <text x="346" y="234">多角化／產品廣度 (單一平台 → 綜合生態)</text>
+    ${group(187,83,124,37,'#c90031','焦點群組：高整合＋單一平台')}
+    ${group(507,83,151,38,'#19385e','跨領域多角化生態型 (63.0%)')}
+    ${group(187,181,104,28,'#006c6c','開放平台掌機型')}
+    ${group(507,181,112,28,'#51647d','Windows OEM 代工型')}
+    ${bubbleAt(187,83,74,29,'#d41140','任天堂','28.0% (焦點)')}
+    ${bubbleAt(454,83,80,32,'#19385e','索尼 SIE','45.0% (Benchmark)')}
+    ${bubbleAt(589,83,43,22,'#324259','微軟','18.0%')}
+    ${bubbleAt(187,181,39,19,'#006764','Valve','4.5%')}
+    ${bubbleAt(507,181,44,19,'#506580','ASUS/其他','4.5%')}`,
+    'role="img" aria-label="'+title+'"');
+}
+function roadmapChart(){
+  const periods=['第一階段：短期 (0–12 個月 ｜ 3–4 分)','第二階段：中期 (1–3 年 ｜ 5–7 分)','第三階段：長期 (3 年以上 ｜ 8–9 分)'];
+  const lanes=[['池A 硬體','標準化底座'],['池B 軟體訂閱','美國在地化'],['跨池協同與','供應鏈治理']];
+  const tasks=[
+    [0,0,'SO1 雙場景性價比行銷 (3分)'],[0,1,'ST1 獨佔軟體同捆防禦 (4分)'],
+    [0,2,'WO1 第三方3A支援與eShop改版 (4分)'],[0,3,'SO2 數位預購與電影樂園導流 (4分)'],
+    [1,2,'WO2 NSO分層升級與GameChat (6分)'],[1,3,'ST3 長青大作季度免費更新 (6分)'],
+    [1,4,'ST2 軟體毛利反哺通路促銷 (6分)'],[1,5,'SO3 第一方旗艦IP獨佔飛輪 (7分)'],
+    [2,4,'WT2 家庭共享帳號與東南亞','供應鏈重組 (9分)']
+  ];
+  const colors={SO:'#086d70',ST:'#a84b00',WO:'#006da9',WT:'#b70e3b'};
+  return svg(672,184,`
+    ${rect(0,0,672,184,'#f5f8fc')}${rect(276,0,198,184,'#e8eff6')}
+    <path d="M78 0V184M276 0V184M474 0V184" stroke="#92a9c3" stroke-dasharray="4 3"/>
+    <path d="M0 26H672M0 79H672M0 132H672" stroke="#ced9e5"/>
+    ${join(periods,(t,i)=>`<text x="${177+i*198}" y="17" font-size="11">${t}</text>`)}
+    ${join(lanes,([a,b],i)=>`<text x="39" y="${50+i*53}" font-size="11">${a}<tspan x="39" dy="14">${b}</tspan></text>`)}
+    ${join(tasks,([col,row,a,b])=>{
+      const x=82+198*col,y=30+53*Math.floor(row/2)+23*(row%2);
+      const fit=a.startsWith('WO')?'textLength="176" lengthAdjust="spacingAndGlyphs"':'';
+      return rect(x,y,190,b?44:21,colors[a.slice(0,2)])+
+        `<text x="${x+95}" y="${y+(b?18:15)}" font-size="11" fill="white" ${fit}>${a}${b?'<tspan x="'+(x+95)+'" dy="15">'+b+'</tspan>':''}</text>`;
+    })}`,'role="img" aria-label="三階段策略執行泳道甘特圖"');
+}
+$('#market-chart').innerHTML=marketChart();
+$('#roadmap-chart').innerHTML=roadmapChart();

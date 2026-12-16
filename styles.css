@@ -95,17 +95,46 @@ summary{cursor:pointer;font-weight:800}
 #values p{margin:0;background:#141e33;padding:16px}
 #values b{color:#fca5a5}
 #values p+p b{color:#54e5b7}
-.papers{padding:24px;border:5px double var(--gold);background:#283659}
-.papers article{background:white;color:#182946;font-size:15px;aspect-ratio:210/297;padding:7%}
-.papers h4{color:#172f58;border-bottom:3px solid;padding:12px 0;font-size:21px}
-.papers b{color:#075c90}
-.papers p{margin:6px 0 18px}
+.papers{padding:16px;border:5px double var(--gold);background:#283659;gap:16px}
+.sheet{position:relative;aspect-ratio:210/297;min-width:0;background:white;box-shadow:var(--edge);overflow:clip}
+.plan{position:absolute;inset:0 auto auto 0;transform-origin:top left;width:720px;aspect-ratio:210/297;padding:20px 24px;background:white;color:#182946;border:0;box-shadow:none;font:12px/1.32 "Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.plan>*{flex:none}
+.folio{font-weight:800;letter-spacing:1px;color:#245478;border-top:5px solid #18385e;padding-top:6px}
+.folio span{float:right}
+.plan h4,.plan h5,.plan p,.plan table{margin:0}
+.plan h4{color:#142f54;font-size:19px;line-height:1.35;text-wrap:balance}
+.plan h5{color:#123c66;border-left:4px solid #00838b;padding:3px 5px;background:#edf4fa;font-size:13px;line-height:1.35}
+.identity{font-size:11px;color:#445a72;text-wrap:balance}
+.scqa{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.scqa p{padding:6px;background:#eef4fb;border-top:2px solid #32658d}
+.scqa p:nth-child(2){background:#fff5e8;border-color:#c07518}
+.scqa p:last-child{background:#eaf8f5;border-color:#137e73}
+.scqa strong{display:block;margin-bottom:3px}
+.plan b{color:#005380;white-space:nowrap}
+.plan table{table-layout:fixed;font-size:11.5px}
+.plan td,.plan th{padding:4px 5px;border-color:#c3d2e2}
+.plan th[scope=row]{color:#193a60;background:#ecf2f9}
+.plan tr:nth-child(even) td{background:#f6f9fc}
+.positioning th:first-child,.governance th:first-child{width:13%}
+.positioning th:nth-child(2){width:48%}
+.governance th:nth-child(2){width:46%}
+.plan .actions,.plan .scorecard{font-size:11px;line-height:1.28}
+.actions th:first-child,.actions th:last-child{width:13%}
+.actions th:nth-child(2){width:18%}
+.scorecard th:first-child{width:10%}
+.scorecard th:nth-child(2){width:32%}
+.scorecard th:last-child{width:14%}
+.plan svg{width:100%;font-size:12px;font-weight:600;fill:#173759;text-anchor:middle}
+.risk{border-left:4px solid #E60012;background:rgba(230,0,18,.08);padding:9px 12px}
+.risk strong,.risk b{color:#9b1024}
+.risk p{margin-top:5px}
+.case-note{margin:22px 0;padding:16px 20px;background:#263654;border:2px solid var(--gold);box-shadow:var(--edge);font-weight:600;color:#fff1bd}
+@media(max-width:1100px){
+.papers{grid-template-columns:1fr;max-width:762px;margin:auto}
+}
 table{width:100%;border-collapse:collapse;margin:12px 0 22px}
 td,th{padding:6px;border:1px solid #bacada;text-align:left}
 th{background:#23456f;color:white}
-.quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:10px 0 18px}
-.quad span{background:#d7edf6;padding:6px}
-.quad span:nth-child(even){background:#fbded9}
 .quote{text-align:center;color:var(--gold);font-weight:800;font-size:19px}
 #limits{grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
 #limits article{padding:20px 14px;border-top:4px solid #ed5464}
@@ -129,7 +158,6 @@ nav{order:3;width:100%;justify-content:space-evenly}
 html{scroll-padding-top:110px}
 .frame{width:67%}
 #sop,#limits,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.papers article{aspect-ratio:auto;padding:18px}
 }
 @media(max-width:774px){
 section{padding:46px 16px}
@@ -141,7 +169,6 @@ section{padding:46px 16px}
 .card span{font-size:12px}
 .grid,#values article div,.papers{grid-template-columns:1fr}
 .papers{padding:10px}
-.papers article{padding:14px;font-size:14px}
 .hero{padding:30px 0 168px;min-height:0;background:#101d43}
 .land{top:auto;height:clamp(195px,50vw,370px)}
 .hero{padding-bottom:clamp(123px,30vw,202px)}
