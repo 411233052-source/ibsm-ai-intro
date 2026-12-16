@@ -60,12 +60,6 @@ const limits = [
   ["短期行動嚴控 3–5 項上限","第 6 項起自動遞延至中期（1–3 年），防止資源過度分散。"],
   ["AI 結構推理、經理人最終拍板","內部機密底牌與最終商業風險決策仍須經理人把關。"]
 ];
-const scenes = [
-  "第 1 幕：Step 01 產業界定（利潤池拆解＋強制閘門）",
-  "第 2 幕：Step 04 策略群組（自動生圖＋鎖定對手 Benchmark）",
-  "第 3 幕：Step 06 SWOT 整合（互動式雙軌分流閘門）",
-  "第 4 幕：Step 09 BSC ＋ Step 10 兩頁式執行計畫書交付"
-];
 
 const $ = selector => document.querySelector(selector);
 const svg = (w,h,body,attrs='') => `<svg viewBox="0 0 ${w} ${h}" ${attrs}>${body}</svg>`;
@@ -230,27 +224,19 @@ document.addEventListener('click',e=>{
     $('#info').innerHTML=`<b>Step ${id} ｜ ${type}</b><h3 id="quest">${name}</h3><p>${goal}</p><h4>核心分析任務與輸出產物</h4><p>${task}</p><h4>控制機制</h4><p>${control}</p>`;
     modal.showModal();
   }
-  if(btn.matches('.console [data-route]')){
-    demoRoute=Number(btn.dataset.route);
-    renderDemo();
-  }
 });
 
 
 function bubble(body,user=false){
   return `<div class="bubble ${user?'user':''}"><b>${user?'USER':'AI策略經理人'}</b>${body}</div>`;
 }
-function demoGroupChart(newEntry){
-  const groups=newEntry?[
-    [145,132,52,'#234d7c',['Sony PS','官方代理','52.0%']],
-    [365,89,28,'#c82246',['任天堂','官方＋水貨','28.0%']],
-    [145,245,14,'#126e62',['Xbox','14.0%']]
-  ]:[
+function demoGroupChart(){
+  const groups=[
     [145,132,45,'#234d7c',['Sony SIE','45.0%']],
     [365,89,28,'#c82246',['任天堂','28.0%']],
     [145,245,22.5,'#126e62',['Microsoft','Xbox','22.5%']]
   ];
-  const pc=newEntry?6:4.5;
+  const pc=4.5;
   return svg(520,366,`
     <defs><marker id="demo-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#607c9b"/></marker></defs>
     ${rect(0,0,520,366,'#f5f8fc')}
@@ -268,20 +254,16 @@ function demoGroupChart(newEntry){
     })}
     <circle cx="348" cy="261" r="${8*Math.sqrt(pc)}" fill="#5c718c"/>
     <path d="M389 261H404" stroke="#5c718c" fill="none"/>
-    <text x="457" y="255">${newEntry?'掌上型 PC 利基':'ASUS / Valve 等'}<tspan x="457" dy="15">${pc.toFixed(1)}%</tspan></text>
+    <text x="457" y="255">ASUS / Valve 等<tspan x="457" dy="15">${pc.toFixed(1)}%</tspan></text>
     <text transform="translate(16 172) rotate(-90)">開放／第三方內容主導 ↔ 高度本家獨佔 IP 生態整合</text>
     <text x="270" y="340">單一客廳高效能 ↔ 客廳＋掌機雙模式混合</text>
     <text x="270" y="359" font-size="11" fill="#52647a">氣泡面積按市占比例繪製｜2023–2025 實證基準</text>
-    </g>`,'role="img" aria-label="'+(newEntry?'東南亞':'美國')+'市場策略群組定位"');
+    </g>`,'role="img" aria-label="'+'美國'+'市場策略群組定位"');
 }
-const demoMarkets=[
-  {
+const demoMarket={
     target:'任天堂 Nintendo × 美國市場 × Switch 2',
     request:'幫我分析任天堂在美國的 Switch 2 國際市場策略。',
-    pools:[
-      ['池 A｜專用遊戲主機硬體','185 億美元','美國市場規模約','Switch 2 主機（USD 499.99）與周邊。','主要對手：Sony PS5 / Xbox Series X|S（客廳端）與 Steam Deck（便攜端）。'],
-      ['池 B｜遊戲軟體與 NSO 訂閱服務','588 億美元','美國市場規模約','本家獨佔大作（佔平台軟體 74.7%）、第三方權利金抽成與 NSO 會員訂閱。','數位滲透率 60.7%。']
-    ],
+
     benchmark:'Sony SIE 為主要對標基準，並納入 Steam Deck 作為便攜端參照',
     barrier:'第一方獨佔 IP、軟硬體整合與既有遊戲庫形成轉換成本；高效能客廳平台難以直接複製任天堂的雙模式家庭場景。',
     swot:[
@@ -296,71 +278,44 @@ const demoMarkets=[
       ['內部流程','東南亞多基地供應鏈備貨與歐美 3A 同步首發'],
       ['學習與成長','第一方 IP 跨媒體團隊擴編與開發工具鏈升級']
     ]
-  },
-  {
-    target:'任天堂 Nintendo × 東南亞新興市場（泰／越）× Switch 2',
-    request:'幫我評估任天堂在東南亞新興市場（泰／越）的 Switch 2 擴張策略。',
-    pools:[
-      ['池 A｜專用主機硬體與水貨轉正市場','14.5 億美元','東南亞核心四國市場規模約','聚焦官方主機、周邊與水貨玩家轉正，評估官方保固與代理通路的進入條件。'],
-      ['池 B｜數位遊戲與本地電子錢包訂閱生態','38.2 億美元','市場規模約','整合數位遊戲、NSO 訂閱及本地電子錢包支付，建立在地 eShop 金流與帳號生態。']
-    ],
-    benchmark:'Sony PlayStation 東南亞官方通路為主要對標基準',
-    barrier:'官方代理覆蓋、在地電子錢包金流與兩年保固信任形成移動障礙；須以雙模式 IP 吸引力引導水貨玩家回流。',
-    swot:[
-      ['S1 獨家第一方 IP 跨媒體吸引力','S2 掌機家用二合一契合通勤場景'],
-      ['W1 在地 eShop 金流與官方保固待建置','W2 初期行銷與通路覆蓋不足'],
-      ['O1 年輕人口紅利與水貨玩家回流','O2 本地電子錢包普及帶動數位消費'],
-      ['T1 免費手遊強勢與價格敏感度高','T2 匯率波動與跨區低價套利']
-    ],
-    map:[
-      ['財務構面','首年水貨回流率達 40% / 官方數位滲透率 48%'],
-      ['顧客構面','本地電子錢包綁定率 65% 與官方兩年保固信任度'],
-      ['內部流程','Step 07B-1 拍板「輕資產出口＋在地經銷代理」與新加坡樞紐直供'],
-      ['學習與成長','多語系在地化團隊與東南亞社群營運建置']
-    ]
-  }
+};
+
+const demoScenes=[
+  ['01 產業界定','Step 01'],
+  ['02 策略群組','Step 02–04'],
+  ['03 SWOT 分流','Step 05–06'],
+  ['04 計畫書交付','Step 07–10']
 ];
-let demoRoute=0, demoScene=0;
-function demoAct(m,newEntry){
-  switch(demoScene){
+function demoAct(scene){
+  const m=demoMarket;
+  switch(scene){
     case 0:return bubble(m.request,true)+bubble(`已鎖定：${m.target}。先將營收拆為兩個獨立利潤池。
-      <div class="demo-pools">${join(m.pools,([title,value,scope,...body])=>`<div class="demo-card"><h5>${title}</h5><div class="demo-metric">${value}<small>${scope}</small></div>${join(body,p=>`<p>${p}</p>`)}</div>`)}</div>
-      <aside>Step 01 確認閘門｜請確認池 A 與池 B 邊界，並指定完整財報統計期間。</aside>`)+
+      <table class="demo-pool-table"><caption>美國市場雙利潤池對照｜2023–2025 完整財報基準</caption>
+        <thead><tr><th scope="col">池 A｜專用遊戲主機硬體｜約 185 億美元</th><th scope="col">池 B｜遊戲軟體與 NSO 訂閱｜約 588 億美元</th></tr></thead>
+        <tbody><tr><td><strong>營收來源</strong><p>Switch 2 主機（USD 499.99）與周邊。</p></td><td><strong>營收來源</strong><p>本家獨佔大作（佔平台軟體 74.7%）、第三方權利金抽成與 NSO 會員訂閱；數位滲透率 60.7%。</p></td></tr>
+        <tr><td><strong>競爭對手</strong><p>Sony PS5 / Xbox Series X|S（客廳端）、Steam Deck（便攜端）。</p></td><td><strong>競爭對手</strong><p>Sony PlayStation 遊戲與 PS Plus、Microsoft Xbox 遊戲與 Game Pass。</p></td></tr></tbody>
+      </table>
+      <aside>Step 01 確認閘門｜請確認池 A／池 B 邊界並指定 2023–2025 完整財報期間。</aside>`)+
       bubble('確認池 A 與池 B 邊界，統計期間採 2023–2025 完整財報，請繼續。',true);
-    case 1:return bubble(`承接 HHI 集中度與外部環境掃描，辨識${newEntry?'東南亞新興':'美國'}市場的直接對手。
-      <div class="demo-columns demo-group"><figure>${demoGroupChart(newEntry)}<figcaption>策略群組縮圖｜平台定位與競爭障礙</figcaption></figure>
-      <div class="demo-card"><h5>移動障礙：不只比硬體規格</h5><p>${m.barrier}</p><h5>Benchmark 鎖定</h5><p>鎖定 ${m.benchmark}。</p><aside>Step 04 確認閘門｜確認比較基準，再進入價值鏈與 VRIO 分析。</aside></div></div>`)+
+    case 1:return bubble(`承接 HHI 集中度與外部環境掃描，辨識美國市場的直接對手。
+      <div class="demo-columns demo-group"><figure>${demoGroupChart()}<figcaption>美國池 A 策略群組縮圖｜平台定位與競爭障礙</figcaption></figure>
+      <div class="demo-card"><h5>移動障礙：不只比硬體規格</h5><p>${m.barrier}</p><h5>Benchmark 鎖定 Sony SIE</h5><p>鎖定 ${m.benchmark}。</p><aside>Step 04 確認閘門｜確認比較基準，再進入價值鏈與 VRIO 分析。</aside></div></div>`)+
       bubble(`確認以 ${m.benchmark}，請繼續。`,true);
-    case 2:return bubble(`已整合${newEntry?'東南亞':'美國'}市場的內外部因子，依利潤池整理 SWOT。
+    case 2:return bubble(`已整合美國 Switch 2 內外部因子，按池 A → 池 B → 全池排序編號，整理 SWOT。
       <div class="demo-swot">${join(m.swot,(items,i)=>`<div class="demo-card"><h5>${['S｜優勢','W｜劣勢','O｜機會','T｜威脅'][i]}</h5>${join(items,p=>`<p>${p}</p>`)}</div>`)}</div>
-      <aside>Step 06 分流閘門｜請以文字回覆市場狀態；框外膠囊僅供展示預覽。</aside>`)+
-      bubble(newEntry?'尚未進入東南亞新興市場，請走路徑 B 評估 Switch 2 擴張可行性。':'已進入美國市場，請走路徑 A 繼續分析。',true)+
-      bubble(newEntry?
-        '<h5>Step 07B ADDING 計分卡｜+5 分 Conditional Go</h5><div class="demo-scores"><span>銷售規模 +2</span><span>品牌差異化 +2</span><span>關稅與支付摩擦 -1</span></div><p>以上為重點構面節錄；六構面總分 +5。先確認在地通路、定價與服務支援條件，再銜接 Step 07 IR 方格與 Step 07B-1 進入模式評比。</p>':
-        '<h5>Step 07 IR 方格｜跨國策略 Transnational</h5><p>全球整合硬體、OS 與第一方 IP 研發；美國端強化歐美 3A 移植、在地數位行銷與 NSO 分層服務，接續 Step 08 TOWS 矩陣。</p>');
-    case 3:return bubble(`Step 08 TOWS 行動轉譯為 Step 09 BSC 因果鏈，接續 Step 10 ${newEntry?'東南亞新市場進入':'美國市場'}計畫書。
-      <div class="demo-columns demo-delivery"><div class="demo-strategy-map" role="img" aria-label="四構面因果策略地圖">${join(m.map,([title,body],i)=>`${i?'<span class="demo-cause" aria-hidden="true">⇑</span>':''}<div><strong>${title}</strong><p>${body}</p></div>`)}</div>
-      <div class="demo-card demo-clear"><span class="pix">QUEST CLEAR</span><h5>${newEntry?'東南亞新市場進入':'美國成熟市場深化'}</h5><p>兩頁式 A4 執行計畫書與完整策略分析報告，串連診斷、行動、KPI 與風控條件。</p>
+      <aside>Step 06 雙軌分流閘門｜請直接輸入回覆「任天堂是否已進入美國市場」以決定後續路線（已進入走路徑 A：IR 方格 → TOWS；尚未進入的新市場則走路徑 B：ADDING 計分卡 → 進入模式）。</aside>`)+
+      bubble('已進入美國市場，請走路徑 A 繼續分析。',true)+
+      bubble('<h5>Step 07 IR 方格｜跨國策略 Transnational</h5><p>已鎖定路徑 A。全球整合硬體、OS 與第一方 IP 研發；美國端強化歐美 3A 移植、在地數位行銷與 NSO 分層服務，接續 TOWS、BSC 與兩頁式計畫書。</p>');
+    case 3:return bubble(`Step 07 IR 跨國策略經 Step 08 TOWS 行動轉譯為 Step 09 BSC 因果鏈，接續 Step 10 美國市場計畫書。
+      <div class="demo-columns demo-delivery"><div class="demo-strategy-map" role="img" aria-label="美國 Switch 2 四構面因果策略地圖">${join(m.map,([title,body],i)=>`${i?'<span class="demo-cause" aria-hidden="true">⇑</span>':''}<div><strong>${title}</strong><p>${body}</p></div>`)}</div>
+      <div class="demo-card demo-clear"><span class="pix">QUEST CLEAR</span><h5>美國成熟市場深化</h5><p>兩頁式 A4 執行計畫書與完整策略分析報告，串連診斷、行動、KPI 與風控條件。</p>
       <span class="demo-download">下載兩頁式 A4 執行計畫書 (.docx)</span><span class="demo-download">匯出完整策略分析報告 (.docx)</span><small>交付樣式模擬預覽，非實際下載按鈕。</small></div></div>`);
   }
 }
-function renderDemo(){
-  const newEntry=demoRoute===1,m=demoMarkets[demoRoute];
-  $('#demo-target').textContent='範例標的：'+m.target;
-  const steps=['01 產業界定','02 HHI 集中度','03 外部掃描','04 策略群組','05 價值鏈 VRIO','06 SWOT 分流',
-    ...(newEntry?['07B ADDING 評估','07 IR 方格','07B-1 進入模式']:['07 IR 方格']),'08 TOWS 矩陣','09–10 BSC 與計畫書'];
-  const active=[[0],[1,2,3],newEntry?[4,5,6,7,8]:[4,5,6],[steps.length-2,steps.length-1]][demoScene];
-  $('.demo-progress').innerHTML=join(steps,(s,i)=>`<li class="${active.includes(i)?'is-active':''}" ${active.includes(i)?'aria-current="step"':''}>${s}</li>`);
-  for(const btn of document.querySelectorAll('.console [data-route]')){
-    btn.setAttribute('aria-pressed',Number(btn.dataset.route)===demoRoute);
-  }
-  $('.demo-routes').hidden=demoScene!==2;
-  $('.console').dataset.scene=demoScene;
-  $('#chat').innerHTML=`<h4>${scenes[demoScene]}</h4>${demoAct(m,newEntry)}`;
-}
-controls('#tabs',['01 產業界定','02 策略群組','03 SWOT 分流','04 計畫書交付'],i=>{
-  demoScene=i;
-  renderDemo();
+controls('#tabs',demoScenes.map(([title,range])=>`<span>${title}</span><small>${range}</small>`),i=>{
+  $('.console').dataset.scene=i;
+  const [title,range]=demoScenes[i];
+  $('#chat').innerHTML=`<h4>${title}｜${range}</h4>${demoAct(i)}`;
 });
 function progress(){
   const pct=Math.min(100,Math.max(0,Math.round(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)));
