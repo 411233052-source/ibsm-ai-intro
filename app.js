@@ -196,7 +196,7 @@ connect();
 $('#how').innerHTML=join(how,([title,body],i)=>`<article>${icon(['route','gate','link'][i])}<h4>${title}</h4>${body}</article>`);
 $('#sop').innerHTML=join(sop,([num,title,body])=>`<article><b class="pix">STAGE ${num}</b><h4>${title}</h4><p>${body}</p></article>`);
 $('#faq').innerHTML=join(qa,([q,a,cmd])=>`<details><summary>${q}</summary><p>NPC 解答：${a}</p><p class="rescue">救援指令：${cmd}</p></details>`);
-$('#values').innerHTML=join(values,([title,pain,solution])=>`<article><h4>${title}</h4><div><p><b>傳統痛點</b>${pain}</p><p><b>IBSM 解法</b>${solution}</p></div></article>`);
+$('#values').innerHTML=join(values,([title,pain,solution])=>`<article><h4>${title}</h4><div><p><b>傳統痛點</b>${pain}</p><p><b>IBSM AI 解法</b>${solution}</p></div></article>`);
 $('#limits').innerHTML=join(limits,([title,body],i)=>`<article>${icon(['lock','date','scales','light','compass'][i])}<h4>${title}</h4>${body}</article>`);
 function controls(id,labels,render){
   const el=$(id);
