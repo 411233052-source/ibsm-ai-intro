@@ -84,8 +84,6 @@ button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:#
 .bubble b,#values b{display:block;color:var(--blue);margin-bottom:6px}
 .user{margin-left:auto;background:#cbe9ff;max-width:620px}
 aside{color:#a6212b;border-left:4px solid var(--red);padding-left:12px;margin-top:18px;font-weight:600}
-[data-route]{margin:15px 12px 0 0}
-[data-route="1"]:not([aria-pressed=true]){background:#06684e;border-color:var(--green)}
 figure{max-width:490px;margin:15px auto}
 figure svg{width:100%}
 .file{border:2px solid #779bd0;padding:16px;margin-top:12px;background:#e2eeff}
@@ -208,4 +206,57 @@ nav{font-size:clamp(10px,2.8vw,13px)}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *{animation:none!important}
+}
+
+/* D: compact conversation previews, with no fixed-height clipping. */
+.console{height:auto;max-height:none;overflow:visible}
+.demo-progress{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:20px 0 12px}
+.demo-progress li{flex:1 1 100px;min-width:0;padding:7px 9px;background:#182940;border:1px solid #4c6588;color:#a9bbd4;font-size:12px;line-height:1.5}
+.demo-progress li:not(:last-child)::after{content:" →";color:#8da8cc}
+.demo-progress .is-active{background:#ffe19a;color:#152742;border-color:var(--gold);font-weight:800}
+.demo-routes{display:flex;flex-wrap:wrap;gap:10px;padding:12px;margin-bottom:20px;border:1px dashed #6e8eac;background:#182a41}
+.demo-routes[hidden]{display:none}
+.demo-routes button{border-radius:20px;font-size:13px;padding:7px 12px}
+.demo-routes button:not([aria-pressed=true]){background:#1e3b50;border-color:#75afbb}
+#chat .bubble{max-width:none;width:100%;height:auto;max-height:none;overflow:visible}
+#chat .user{max-width:80%}
+#chat h4{line-height:1.6}
+#chat .bubble>b{font-size:13px;letter-spacing:.05em;margin-bottom:12px}
+.demo-pools,.demo-swot,.demo-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.demo-columns.demo-group{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+.demo-columns.demo-delivery{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
+.demo-card{min-width:0;padding:16px;background:#eef4fb;border:1px solid #b3c9e0;border-top:4px solid #126c9a}
+#chat h5{font-size:17px;line-height:1.6;margin:0 0 12px;color:#13395f}
+.demo-card p{margin:9px 0}
+.demo-pools>.demo-card:last-child{background:#e8f7f1;border-top-color:#14836d}
+.demo-metric{font-size:27px;font-weight:900;color:#135577}
+.demo-metric small{display:block;font-size:12px;font-weight:600;color:#536a7c}
+#chat figure{max-width:none;margin:0;min-width:0;align-self:center}
+#chat figure svg{width:100%;height:auto}
+#chat figcaption{color:#52647a;font-size:12px;text-align:center}
+.demo-swot .demo-card:nth-child(even){background:#fff1ec;border-top-color:#ba4d32}
+.demo-swot .demo-card:nth-child(3){background:#e7f7f1;border-top-color:#16836e}
+.demo-strategy-map{display:flex;flex-direction:column;text-align:center;gap:3px}
+.demo-strategy-map>div{padding:13px 10px;border:1px solid #9bb6d3;background:#e8f1fc}
+.demo-strategy-map>div:first-child{background:#ffedb3;border-color:#c99b31}
+.demo-strategy-map>div:nth-of-type(2){background:#dff3ee}
+.demo-strategy-map strong{color:#134e6d}
+.demo-strategy-map p{margin:3px 0;font-size:14px}
+.demo-cause{font-size:23px;line-height:1;color:#14587c}
+.demo-clear{display:flex;flex-direction:column;justify-content:center;gap:12px;background:#172d48;color:#e3edff;border-color:#c6a343}
+#chat .demo-clear h5{color:#ffe297;margin:0}
+.demo-clear .pix{color:var(--gold);font-size:15px;line-height:1.7}
+.demo-clear p{margin:0}
+.demo-download{display:block;padding:12px 10px;background:#ffdf87;color:#152742;border:2px solid #fff1be;box-shadow:3px 3px #07192d;font-size:14px;font-weight:800;text-align:center}
+.demo-clear small{color:#bfcee3}
+.demo-note{border-top:1px solid #536d91;margin:24px 0 0;padding-top:16px;font-size:12px;color:#afc3df;line-height:1.8}
+@media(max-width:850px){
+  .demo-columns.demo-group,.demo-columns.demo-delivery{grid-template-columns:1fr}
+  #chat figure{width:100%;max-width:600px;justify-self:center}
+}
+@media(max-width:540px){
+  .demo-pools,.demo-swot{grid-template-columns:1fr}
+  .demo-card{padding:12px}
+  #chat .user{max-width:95%}
+  #chat h5{font-size:16px}
 }
