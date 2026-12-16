@@ -127,6 +127,36 @@ summary{cursor:pointer;font-weight:800}
 .risk strong,.risk b{color:#9b1024}
 .risk p{margin-top:5px}
 .case-note{margin:22px 0;padding:16px 20px;background:#263654;border:2px solid var(--gold);box-shadow:var(--edge);font-weight:600;color:#fff1bd}
+.paper-zoom-trigger{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;box-shadow:none;background:transparent;cursor:pointer}
+.paper-zoom-trigger span{position:absolute;top:3px;right:5px;padding:2px 7px;background:#18385ee8;border:1px solid #a9ccf0;color:white;font-size:11px;line-height:1.4}
+.paper-zoom-trigger:hover{background:#3f8fe50c;outline:3px solid #87b9ee;outline-offset:-3px;filter:none}
+.paper-zoom-trigger:active{transform:none}
+#plan-lightbox{width:min(940px,calc(100% - 24px));height:90dvh;max-height:calc(100dvh - 24px);max-width:none;padding:0;border:3px solid #9fc4e9;background:#0f1e35;color:white}
+#plan-lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#plan-lightbox::backdrop{background:#030818e8}
+.plan-lightbox-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#142a47;border-bottom:2px solid #7397bd}
+.plan-lightbox-controls>div{display:flex;flex-wrap:wrap;gap:10px}
+.plan-lightbox-controls button{font-size:13px;padding:7px 10px;box-shadow:none}
+#close-plan-lightbox{white-space:nowrap;background:#8b2337;border-color:#ffacac}
+.plan-lightbox-reader{min-height:0;max-width:none;margin:0;overflow-y:auto;overscroll-behavior:contain;padding:12px;background:#34465f;scrollbar-gutter:stable}
+#plan-lightbox .plan{position:static;inset:auto;width:100%;aspect-ratio:auto;transform:none;min-height:0;display:flex;gap:16px;padding:24px;font-size:15px;line-height:1.6}
+#plan-lightbox .plan h4{color:#142f54;font-size:23px}
+#plan-lightbox .plan h5{font-size:17px}
+#plan-lightbox .plan table{font-size:14px;line-height:1.5}
+#plan-lightbox .plan td,#plan-lightbox .plan th{padding:7px}
+#plan-lightbox .plan b{white-space:normal}
+#plan-lightbox .plan .identity{font-size:13px}
+@media(max-width:600px){
+  .plan-lightbox-controls{gap:8px;padding:10px}
+  .plan-lightbox-controls button{font-size:12px;padding:6px}
+  .plan-lightbox-reader{padding:6px}
+  #plan-lightbox .plan{padding:14px;gap:12px;font-size:14px}
+  #plan-lightbox .scqa{grid-template-columns:1fr}
+  #plan-lightbox .plan h4{font-size:19px}
+  #plan-lightbox .plan h5{font-size:15px}
+  #plan-lightbox .plan table{font-size:12px}
+  #plan-lightbox .plan td,#plan-lightbox .plan th{padding:4px}
+}
 @media(max-width:1100px){
 .papers{grid-template-columns:1fr;max-width:762px;margin:auto}
 }

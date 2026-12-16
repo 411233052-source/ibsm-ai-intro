@@ -342,6 +342,48 @@ const paperObserver=new ResizeObserver(entries=>{
 });
 document.querySelectorAll('.sheet,.plan').forEach(el=>paperObserver.observe(el));
 
+// Reuse each rendered page as a readable, reflowing lightbox copy.
+const planLightbox=$('#plan-lightbox');
+const planReader=$('.plan-lightbox-reader');
+const previewSheets=[...document.querySelectorAll('.papers .sheet')];
+let planOpener=null;
+function showPlanPage(index){
+  const copy=previewSheets[index].querySelector('.plan').cloneNode(true);
+  copy.removeAttribute('style');
+  copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  planReader.replaceChildren(copy);
+  planReader.scrollTop=0;
+  planLightbox.querySelectorAll('[data-plan-page]').forEach(btn=>{
+    btn.setAttribute('aria-pressed',Number(btn.dataset.planPage)===index);
+  });
+  planReader.setAttribute('aria-label',`第 ${index+1} 頁放大閱讀，可捲動閱讀`);
+}
+previewSheets.forEach((sheet,index)=>{
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='paper-zoom-trigger';
+  trigger.setAttribute('aria-label',`放大閱讀第 ${index+1} 頁（0${index+1} / 02）`);
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.innerHTML='<span>⌕ 點擊放大閱讀</span>';
+  trigger.onclick=()=>{
+    planOpener=trigger;
+    showPlanPage(index);
+    planLightbox.showModal();
+  };
+  sheet.append(trigger);
+});
+planLightbox.querySelectorAll('[data-plan-page]').forEach(btn=>{
+  btn.onclick=()=>showPlanPage(Number(btn.dataset.planPage));
+});
+$('#close-plan-lightbox').onclick=()=>planLightbox.close();
+planLightbox.addEventListener('click',e=>{
+  const r=planLightbox.getBoundingClientRect();
+  if(e.target===planLightbox&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)){
+    planLightbox.close();
+  }
+});
+planLightbox.addEventListener('close',()=>planOpener?.focus({preventScroll:true}));
+
 function marketChart(){
   const title='池A 美國主機硬體策略群組定位 (2023–2025)';
   const group=(x,y,rx,ry,color,label)=>`

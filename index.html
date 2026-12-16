@@ -114,4 +114,14 @@
 </main>
 <footer>IBSM AI 策略決策系統 • 專為企業經理人打造的模組化跨國策略分析管線 <a href="#top">▲ 回到頂部（BACK TO TOP）</a></footer>
 <dialog aria-label="技能任務詳情"><form method="dialog"><button aria-label="關閉">✕</button></form><div id="info"></div></dialog>
+<dialog id="plan-lightbox" aria-label="兩頁式 A4 執行計畫書放大閱讀">
+  <div class="plan-lightbox-controls">
+    <div role="group" aria-label="切換計畫書頁面">
+      <button type="button" data-plan-page="0" aria-pressed="true">切換第 1 頁（01 / 02）</button>
+      <button type="button" data-plan-page="1" aria-pressed="false">切換第 2 頁（02 / 02）</button>
+    </div>
+    <button type="button" id="close-plan-lightbox">✕ 關閉</button>
+  </div>
+  <section class="plan-lightbox-reader" tabindex="0" aria-label="放大頁面，可捲動閱讀"></section>
+</dialog>
 </body></html>
